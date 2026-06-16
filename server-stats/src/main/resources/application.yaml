@@ -1,0 +1,50 @@
+server:
+  port: ${SERVER_PORT:8085}
+
+spring:
+  application:
+    name: stats-service
+
+  config:
+    import: "optional:configserver:${CONFIG_SERVER_URL:http://config-server:8888}"
+
+  cloud:
+    config:
+      enabled: ${CONFIG_ENABLED:true}
+      uri: ${CONFIG_SERVER_URL:http://config-server:8888}
+      fail-fast: false
+
+  # Base MongoDB dédiée à ms-stats
+  data:
+    mongodb:
+      uri: ${MONGO_URI:mongodb://mongo-stats:27017/stats_db}
+      database: ${MONGO_DB:stats_db}
+
+  rabbitmq:
+    host: ${RABBITMQ_HOST:rabbitmq}
+    port: ${RABBITMQ_PORT:5672}
+    username: ${RABBITMQ_USERNAME:msuser_admin}
+    password: ${RABBITMQ_PASSWORD:msuser_mdp}
+    virtual-host: /
+    connection-timeout: 5000
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+eureka:
+  instance:
+    prefer-ip-address: true
+    hostname: ${EUREKA_HOSTNAME:stats-service}
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://eureka-server:8761/eureka/}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
